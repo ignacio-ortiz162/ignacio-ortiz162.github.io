@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pablo Ignacio Ortiz Izquierdo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ──────────────────────────────────────────── */
+:root {
+  --algae:        #5CAA22;
+  --algae-dark:   #3A7A14;
+  --algae-mid:    #72C030;
+  --algae-light:  #A6D85C;
+  --algae-tint:   #EEF8E2;
+  --algae-subtle: #F4FAEe;
+  --amber:        #C28810;
+  --amber-light:  #DCA030;
+  --bg:           #F6FAF0;
+  --bg-card:      #FFFFFF;
+  --bg-subtle:    #EEF8E2;
+  --text:         #162010;
+  --text-body:    #334826;
+  --text-muted:   #637A50;
+  --border:       #C0D8A0;
+  --border-light: #DAF0BE;
+  --nav-h:        62px;
+  --radius:       10px;
+  --shadow:       0 4px 24px rgba(20, 50, 10, 0.08);
+  --shadow-hover: 0 8px 36px rgba(20, 50, 10, 0.14);
+  --transition:   0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme="dark"] {
+  --algae:        #72C030;
+  --algae-dark:   #5CAA22;
+  --algae-mid:    #8ED44A;
+  --algae-light:  #AADA6C;
+  --algae-tint:   #142A08;
+  --algae-subtle: #0E1E06;
+  --amber:        #D4A020;
+  --amber-light:  #E8B840;
+  --bg:           #0C1808;
+  --bg-card:      #121E0A;
+  --bg-subtle:    #182C0E;
+  --text:         #DCEEC8;
+  --text-body:    #A4BC88;
+  --text-muted:   #6A8054;
+  --border:       #263E14;
+  --border-light: #1C2E0C;
+  --shadow:       0 4px 24px rgba(0,0,0,0.4);
+  --shadow-hover: 0 8px 36px rgba(0,0,0,0.55);
+}
+
+/* ── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Lato', system-ui, sans-serif;
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--text-body);
+  line-height: 1.65;
+  transition: background var(--transition), color var(--transition);
+}
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+}
+a { color: var(--algae-dark); text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── PROGRESS BAR ───────────────────────────────────────── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(to right, var(--algae-dark), var(--algae), var(--algae-light));
+  width: 0%; z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* ── NAV ────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(2rem, 4vw);
+  z-index: 200;
+  backdrop-filter: blur(10px);
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.nav-logo span { color: var(--algae); }
+.nav-links {
+  display: flex; align-items: center; gap: 0.2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.4rem 0.75rem;
+  position: relative;
+  transition: color var(--transition);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0.75rem; right: 0.75rem;
+  height: 2px;
+  background: var(--algae);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--algae-dark); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-controls { display: flex; align-items: center; gap: 0.5rem; }
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 0.78rem; font-family: 'Lato', sans-serif;
+  font-weight: 700; letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.nav-btn:hover { border-color: var(--algae); color: var(--algae-dark); }
+#hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+#hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-body);
+  border-radius: 2px;
+  transition: all 0.28s cubic-bezier(0.22,1,0.36,1);
+}
+#hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+#hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+#nav-drawer {
+  position: fixed; top: 0; right: 0;
+  width: min(75vw, 260px); height: 100vh;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  padding: calc(var(--nav-h) + 2rem) 2rem 2rem;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22,1,0.36,1);
+  z-index: 190;
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+#nav-drawer.open { transform: translateX(0); }
+#nav-drawer a {
+  font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--text-body);
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border-light);
+  transition: color var(--transition);
+}
+#nav-drawer a:hover { color: var(--algae-dark); }
+#nav-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--transition);
+  z-index: 180;
+}
+#nav-overlay.active { opacity: 1; pointer-events: all; }
+
+/* ── SECTION LAYOUT ─────────────────────────────────────── */
+section { padding: 5rem max(2rem, 5vw); max-width: 1080px; margin: 0 auto; }
+.section-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--algae);
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500; font-style: italic;
+  color: var(--text);
+  margin-bottom: 2.5rem;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute; bottom: -8px; left: 0;
+  width: 48px; height: 3px;
+  background: var(--algae);
+  border-radius: 2px;
+}
+
+/* ── HERO ───────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  padding-top: calc(var(--nav-h) + 4rem);
+  padding-bottom: 4rem;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, var(--algae-tint) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1080px; margin: 0 auto; width: 100%; padding: 0 max(2rem, 5vw); }
+.hero-greeting {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem; letter-spacing: 0.16em;
+  color: var(--algae);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 600; line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--algae-dark);
+}
+.hero-subtitle {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.hero-pill {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--algae);
+  color: var(--algae-dark);
+  background: var(--algae-tint);
+}
+.hero-desc {
+  font-size: 1.05rem; font-weight: 300;
+  color: var(--text-body);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.hero-location {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.83rem; color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+.hero-location svg { color: var(--algae); flex-shrink: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  background: var(--algae);
+  color: #fff;
+  font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 2px solid var(--algae);
+  transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover {
+  background: var(--algae-dark);
+  border-color: var(--algae-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(92,170,34,0.28);
+  color: #fff;
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  background: transparent;
+  color: var(--algae-dark);
+  font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border-radius: var(--radius);
+  border: 2px solid var(--algae);
+  transition: all var(--transition);
+}
+.btn-outline:hover {
+  background: var(--algae-tint);
+  transform: translateY(-2px);
+}
+/* Ripple */
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.btn-primary:active::after { opacity: 1; transition: opacity 0s; }
+
+/* ── EXPERIENCE ─────────────────────────────────────────── */
+#experience { padding-top: 4rem; }
+.timeline { position: relative; padding-left: 1.5rem; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--algae), var(--algae-light));
+  border-radius: 2px;
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+}
+.tl-item::before {
+  content: '';
+  position: absolute; left: -5px; top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--algae);
+  border: 3px solid var(--bg-card);
+  box-shadow: 0 0 0 2px var(--algae);
+  transition: background var(--transition);
+}
+.tl-item:hover::before { background: var(--algae-dark); }
+.tl-date {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin-bottom: 0.3rem;
+}
+.tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.tl-org {
+  font-size: 0.83rem; font-weight: 400;
+  color: var(--algae-dark);
+  margin-bottom: 0.75rem;
+}
+.tl-bullets {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.4rem;
+}
+.tl-bullets li {
+  font-size: 0.9rem; line-height: 1.6;
+  color: var(--text-body);
+  padding-left: 1.1em;
+  position: relative;
+}
+.tl-bullets li::before {
+  content: '▸';
+  position: absolute; left: 0;
+  color: var(--algae);
+  font-size: 0.7em;
+  top: 0.22em;
+}
+
+/* ── PROJECTS ───────────────────────────────────────────── */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.4rem;
+}
+.proj-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.proj-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border);
+}
+.proj-year {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+}
+.proj-card h3 {
+  font-size: 1.15rem; font-weight: 600; font-style: italic;
+  color: var(--text);
+  line-height: 1.3;
+}
+.proj-card p { font-size: 0.88rem; color: var(--text-body); line-height: 1.65; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
+.proj-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem; font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--bg);
+  transition: all 0.18s ease;
+}
+.proj-tag:hover {
+  background: var(--algae);
+  border-color: var(--algae);
+  color: #fff;
+}
+
+/* ── SKILLS ─────────────────────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.skill-group h4 {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--algae-dark);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  color: var(--text-body);
+  background: var(--bg-card);
+  cursor: default;
+}
+/* Pop-in animation classes */
+.tag-pop {
+  opacity: 0;
+  transform: scale(0.75) translateY(6px);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tag-pop.popped {
+  opacity: 1; transform: none;
+  transition: opacity 0.32s ease,
+              transform 0.18s cubic-bezier(0.34,1.56,0.64,1),
+              background 0.18s, color 0.18s, border-color 0.18s;
+}
+.tag-pop.popped:hover {
+  transform: scale(1.08) translateY(-2px);
+  background: var(--algae);
+  color: #fff;
+  border-color: var(--algae);
+}
+
+/* ── EDUCATION ──────────────────────────────────────────── */
+/* Featured degree */
+.edu-featured {
+  display: flex; gap: 1.8rem; align-items: flex-start;
+  background: var(--bg-card);
+  border: 2px solid var(--algae);
+  border-radius: var(--radius);
+  padding: 1.8rem 2rem;
+  margin-bottom: 2.2rem;
+  box-shadow: 0 6px 28px rgba(92,170,34,0.12);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.edu-featured:hover { transform: translateY(-3px); box-shadow: 0 10px 36px rgba(92,170,34,0.18); }
+.edu-featured-icon {
+  width: 52px; height: 52px; flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--algae-tint);
+  border: 1.5px solid var(--algae);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--algae-dark);
+}
+.edu-featured-content { display: flex; flex-direction: column; gap: 0.35rem; }
+.edu-featured-date {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.12em; color: var(--amber);
+}
+.edu-featured-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem; font-weight: 600;
+  color: var(--text); line-height: 1.2;
+}
+.edu-featured-org { font-size: 0.88rem; color: var(--algae-dark); font-weight: 700; }
+.edu-featured-desc { font-size: 0.86rem; color: var(--text-body); line-height: 1.65; margin-top: 0.2rem; }
+.edu-featured-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem; letter-spacing: 0.08em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--algae-tint);
+  border: 1.5px solid var(--algae);
+  color: var(--algae-dark);
+  width: fit-content; margin-top: 0.25rem;
+}
+
+/* Subsection labels */
+.edu-sublabel {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem; margin-top: 0.2rem;
+}
+
+/* Cert highlight cards */
+.cert-highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+.cert-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.4rem 1.4rem 1.6rem;
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 0.4rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.cert-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.cert-card-iso  { border-left: 4px solid var(--amber); }
+.cert-card-ops  { border-left: 4px solid var(--algae); }
+.cert-card-date {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.cert-card h3 { font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.cert-card .cert-org { font-size: 0.8rem; color: var(--algae-dark); }
+.cert-card .cert-desc { font-size: 0.82rem; color: var(--text-body); line-height: 1.6; }
+.cert-pill {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.6rem; letter-spacing: 0.08em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  width: fit-content; margin-top: 0.2rem;
+}
+.cert-pill-iso   { background: #FEF3E2; border: 1px solid var(--amber); color: #9A6800; }
+.cert-pill-ops   { background: var(--algae-tint); border: 1px solid var(--algae); color: var(--algae-dark); }
+[data-theme="dark"] .cert-pill-iso { background: #2A1A00; color: var(--amber-light); }
+
+/* Languages */
+.lang-grid {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  margin-bottom: 2rem;
+}
+.lang-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.4rem;
+  display: flex; flex-direction: column; gap: 0.25rem;
+  min-width: 170px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.lang-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.lang-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.lang-level {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem; letter-spacing: 0.06em;
+  color: var(--algae-dark); font-weight: 500;
+}
+.lang-evidence { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* Complementary courses */
+.comp-courses {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+}
+.comp-course {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1.1rem;
+  display: flex; flex-direction: column; gap: 0.2rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.comp-course:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.comp-course-title { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+.comp-course-meta  { font-size: 0.76rem; color: var(--text-muted); }
+
+/* ── ACHIEVEMENTS ───────────────────────────────────────── */
+.achievements-list {
+  display: flex; flex-direction: column; gap: 1rem;
+  max-width: 640px;
+}
+.achievement {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1rem 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.achievement:hover { transform: translateX(4px); box-shadow: var(--shadow-hover); }
+.ach-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border-radius: 8px;
+  background: var(--algae-tint);
+  border: 1.5px solid var(--algae);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--algae-dark);
+}
+.ach-content { display: flex; flex-direction: column; gap: 0.1rem; }
+.ach-title { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.ach-meta { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  padding: 3.5rem max(2rem, 5vw);
+  text-align: center;
+}
+.footer-inner { max-width: 1080px; margin: 0 auto; }
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600; font-style: italic;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.footer-tagline { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.5rem; }
+.footer-links a {
+  font-size: 0.83rem; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--algae-dark);
+  display: flex; align-items: center; gap: 0.35rem;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--algae); }
+.footer-copy { font-size: 0.74rem; color: var(--text-muted); }
+
+/* ── REVEAL ANIMATIONS ──────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1),
+              transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── MOBILE ─────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  nav { padding: 0 1.2rem; }
+  .nav-links { display: none; }
+  .nav-controls .lang-btn { display: none; }
+  #hamburger { display: flex; }
+  .hero-name { font-size: clamp(2.2rem, 11vw, 3.2rem); }
+  section { padding: 4rem 1.2rem; }
+  .proj-grid, .edu-grid, .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<!-- ── NAV ────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">Pablo Ignacio<br><span>Ortiz Izquierdo</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience" data-en="Experience" data-es="Experiencia">Experiencia</a></li>
+    <li><a href="#projects" data-en="Projects" data-es="Proyectos">Proyectos</a></li>
+    <li><a href="#skills" data-en="Skills" data-es="Habilidades">Habilidades</a></li>
+    <li><a href="#education" data-en="Education" data-es="Educación">Educación</a></li>
+    <li><a href="#footer" data-en="Contact" data-es="Contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="nav-btn lang-btn" id="lang-toggle" aria-label="Toggle language">EN</button>
+    <button class="nav-btn" id="theme-toggle" aria-label="Toggle dark mode">☽</button>
+    <button id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div id="nav-drawer">
+  <a href="#experience" data-en="Experience" data-es="Experiencia">Experiencia</a>
+  <a href="#projects" data-en="Projects" data-es="Proyectos">Proyectos</a>
+  <a href="#skills" data-en="Skills" data-es="Habilidades">Habilidades</a>
+  <a href="#education" data-en="Education" data-es="Educación">Educación</a>
+  <a href="#footer" data-en="Contact" data-es="Contacto">Contacto</a>
+</div>
+<div id="nav-overlay"></div>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-greeting" data-en="— Hello, I'm" data-es="— Hola, soy">— Hola, soy</p>
+    <h1 class="hero-name">Pablo Ignacio<br><em>Ortiz Izquierdo</em></h1>
+    <div class="hero-subtitle">
+      <span class="hero-pill" data-en="Chemist" data-es="Químico">Químico</span>
+      <span class="hero-pill" data-en="Operations &amp; Business" data-es="Operaciones &amp; Negocio">Operaciones &amp; Negocio</span>
+      <span class="hero-pill" data-en="Quality Culture" data-es="Cultura de Calidad">Cultura de Calidad</span>
+    </div>
+    <div class="hero-location">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span data-en="Mexico City, Mexico" data-es="Ciudad de México, México">Ciudad de México, México</span>
+    </div>
+    <p class="hero-desc" data-en="Graduated in Chemistry from UNAM with two-plus years of experience in applied research, pilot-scale process operation, and coordination of community initiatives. ISO 9001:2015 Internal Auditor. Pursuing a career in operations within the consumer goods sector, bringing methodological rigor and process discipline from scientific training." data-es="Egresado de Química por la UNAM con más de dos años de experiencia en investigación aplicada, operación de procesos a escala piloto y coordinación de iniciativas con impacto comunitario. Auditor Interno ISO 9001:2015. Orientado a desarrollar carrera en operaciones dentro del sector de consumo masivo, aportando rigor metodológico y disciplina de proceso desde la formación científica.">
+      Egresado de Química por la UNAM con más de dos años de experiencia en investigación aplicada, operación de procesos a escala piloto y coordinación de iniciativas con impacto comunitario. Auditor Interno ISO 9001:2015. Orientado a desarrollar carrera en operaciones dentro del sector de consumo masivo, aportando rigor metodológico y disciplina de proceso desde la formación científica.
+    </p>
+    <div class="hero-actions">
+      <a href="https://www.linkedin.com/in/pablo-ignacio-ortiz-izquierdo-45a05b2a8" class="btn-primary" target="_blank">LinkedIn</a>
+      <a href="mailto:i.ortizqui@gmail.com" class="btn-outline" data-en="Contact" data-es="Contacto">Contacto</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience">
+  <p class="section-label reveal" data-en="Track record" data-es="Trayectoria">Trayectoria</p>
+  <h2 class="section-title reveal" data-en="Experience" data-es="Experiencia">Experiencia</h2>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-date">May 2024 — May 2026</div>
+      <div class="tl-title" data-en="Research Fellow" data-es="Becario de Investigación">Becario de Investigación</div>
+      <div class="tl-org" data-en="Institute of Engineering, UNAM — Environmental Engineering Lab" data-es="Instituto de Ingeniería, UNAM — Lab. de Ingeniería Ambiental">Instituto de Ingeniería, UNAM — Lab. de Ingeniería Ambiental</div>
+      <ul class="tl-bullets">
+        <li data-en="Coordinated an interdisciplinary project across four departments to harness wastewater for biofuel and biofertilizer production." data-es="Coordiné un proyecto interdisciplinario en cuatro departamentos orientado al aprovechamiento de agua residual para producción de biocombustibles y biofertilizantes.">Coordiné un proyecto interdisciplinario en cuatro departamentos orientado al aprovechamiento de agua residual para producción de biocombustibles y biofertilizantes.</li>
+        <li data-en="Designed and executed five analytical protocols for biomass characterization, ensuring sample traceability over 24 months." data-es="Diseñé y ejecuté cinco protocolos analíticos de caracterización de biomasa, asegurando la trazabilidad de muestras durante 24 meses.">Diseñé y ejecuté cinco protocolos analíticos de caracterización de biomasa, asegurando la trazabilidad de muestras durante 24 meses.</li>
+        <li data-en="Optimized two biomass pre-treatment routes evaluating yield variables; systematized process data capture and produced periodic reports for senior researchers." data-es="Optimicé dos rutas de pretratamiento evaluando variables de rendimiento; sistematicé la captura de datos de proceso y elaboré reportes periódicos para investigadores senior.">Optimicé dos rutas de pretratamiento evaluando variables de rendimiento; sistematicé la captura de datos de proceso y elaboré reportes periódicos para investigadores senior.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Ago 2025 — Feb 2026</div>
+      <div class="tl-title" data-en="Operations Technician — Social Service" data-es="Técnico de Operaciones — Servicio Social">Técnico de Operaciones — Servicio Social</div>
+      <div class="tl-org" data-en="Institute of Engineering, UNAM — Nantli Pilot Plant, Xochimilco" data-es="Instituto de Ingeniería, UNAM — Planta Piloto Nantli, Xochimilco">Instituto de Ingeniería, UNAM — Planta Piloto Nantli, Xochimilco</div>
+      <ul class="tl-bullets">
+        <li data-en="Operated and maintained a wastewater treatment pilot plant with biofertilizer production under real continuous operation conditions." data-es="Operar y di mantenimiento a planta piloto de tratamiento de aguas residuales con producción de biofertilizante en operación continua real.">Operar y di mantenimiento a planta piloto de tratamiento de aguas residuales con producción de biofertilizante en operación continua real.</li>
+        <li data-en="Standardized analytical techniques for biocompound quantification (lipids, carbohydrates, proteins), procedures adopted by the research team." data-es="Estandaricé técnicas analíticas de cuantificación de biocompuestos (lípidos, carbohidratos, proteínas), procedimientos adoptados por el equipo de investigación.">Estandaricé técnicas analíticas de cuantificación de biocompuestos (lípidos, carbohidratos, proteínas), procedimientos adoptados por el equipo de investigación.</li>
+        <li data-en="Consolidated and processed environmental records from two high-rate ponds over six continuous months." data-es="Consolidé y procesé registros ambientales de dos lagunas de alta tasa durante seis meses continuos.">Consolidé y procesé registros ambientales de dos lagunas de alta tasa durante seis meses continuos.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">2025</div>
+      <div class="tl-title" data-en="Professional Liaison Coordinator" data-es="Coordinador de Vinculación Profesional">Coordinador de Vinculación Profesional</div>
+      <div class="tl-org" data-en="Student Society of Chemical Sciences (SECIQ), UNAM" data-es="Sociedad Estudiantil de Ciencias Químicas (SECIQ), UNAM">Sociedad Estudiantil de Ciencias Químicas (SECIQ), UNAM</div>
+      <ul class="tl-bullets">
+        <li data-en="Organized professional development activities for the chemistry student community: talks with industry, technical courses, and plant visits." data-es="Organicé actividades de vinculación entre la comunidad estudiantil y el sector industrial: pláticas con empresas, cursos técnicos y visitas a plantas.">Organicé actividades de vinculación entre la comunidad estudiantil y el sector industrial: pláticas con empresas, cursos técnicos y visitas a plantas.</li>
+        <li data-en="Managed event logistics and coordination with speakers and external organizations." data-es="Gestioné la logística operativa de los eventos y la coordinación con ponentes y organizaciones externas.">Gestioné la logística operativa de los eventos y la coordinación con ponentes y organizaciones externas.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-date">Ago 2025 — Dic 2026</div>
+      <div class="tl-title" data-en="Academic Mentor" data-es="Mentor Académico">Mentor Académico</div>
+      <div class="tl-org" data-en="Búhos y Tecolotes Program, UNAM" data-es="Programa Búhos y Tecolotes, UNAM">Programa Búhos y Tecolotes, UNAM</div>
+      <ul class="tl-bullets">
+        <li data-en="Accompanied first-year students in their transition to the Faculty of Chemistry, providing academic guidance and support for university retention." data-es="Acompañé a estudiantes de primer año en su transición a la Facultad de Química, brindando orientación académica y apoyo para la retención universitaria.">Acompañé a estudiantes de primer año en su transición a la Facultad de Química, brindando orientación académica y apoyo para la retención universitaria.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ────────────────────────────────────────── -->
+<section id="projects" style="background: var(--bg-subtle); max-width: 100%; padding: 5rem max(calc((100% - 1080px)/2 + 2rem), 2rem);">
+  <div style="max-width: 1080px; margin: 0 auto;">
+    <p class="section-label reveal" data-en="Applied work" data-es="Trabajo aplicado">Trabajo aplicado</p>
+    <h2 class="section-title reveal" data-en="Academic Projects" data-es="Proyectos Académicos">Proyectos Académicos</h2>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-year">2024</div>
+        <h3 data-en="Formulation & Quality Control of a Moisturizing Body Cream" data-es="Formulación y control de calidad de crema corporal hidratante">Formulación y control de calidad de crema corporal hidratante</h3>
+        <p data-en="Formulated a natural-origin moisturizing cosmetic cream (eggshell-based); evaluated and controlled its physicochemical properties as a quality criterion. Experience directly applicable to R&D and operations in beauty and personal care." data-es="Formulé una crema cosmética hidratante de origen natural; evalué y controlé sus propiedades fisicoquímicas como criterio de calidad del producto terminado. Experiencia directamente aplicable a I+D y operaciones en la industria de belleza y cuidado personal.">Formulé una crema cosmética hidratante de origen natural; evalué y controlé sus propiedades fisicoquímicas como criterio de calidad del producto terminado. Experiencia directamente aplicable a I+D y operaciones en la industria de belleza y cuidado personal.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Cosméticos</span>
+          <span class="proj-tag">Formulación</span>
+          <span class="proj-tag">Control de Calidad</span>
+          <span class="proj-tag">Origen Natural</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-year">2024</div>
+        <h3 data-en="Analytical Validation — &quot;Mariguanol&quot; Balm" data-es="Validación analítica — Bálsamo &quot;Mariguanol&quot;">Validación analítica — Bálsamo "Mariguanol"</h3>
+        <p data-en="Proposed and documented an analytical validation method under Eurachem standard for active ingredient quantification by HPLC UV-VIS, applying quality criteria comparable to the pharmaceutical and cosmetic industry." data-es="Propuse y documenté un método de validación analítica bajo estándar Eurachem para cuantificación de principio activo por HPLC UV-VIS, aplicando criterios de calidad comparables a los de la industria farmacéutica y cosmética.">Propuse y documenté un método de validación analítica bajo estándar Eurachem para cuantificación de principio activo por HPLC UV-VIS, aplicando criterios de calidad comparables a los de la industria farmacéutica y cosmética.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">HPLC</span>
+          <span class="proj-tag">Eurachem</span>
+          <span class="proj-tag">Validación</span>
+          <span class="proj-tag">Calidad Analítica</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-year">2024–2026</div>
+        <h3 data-en="Biodiesel from Microalgal Biomass" data-es="Biodiesel a partir de biomasa microalgal">Biodiesel a partir de biomasa microalgal</h3>
+        <p data-en="Coordination of a two-year multidisciplinary project for the valorization of wastewater using microalgae as an energy vector, generating biofuels and biofertilizers through optimized processes at pilot scale." data-es="Coordinación de un proyecto multidisciplinario de dos años para la valorización de agua residual usando microalgas como vector energético, generando biocombustibles y biofertilizantes mediante procesos optimizados a escala piloto.">Coordinación de un proyecto multidisciplinario de dos años para la valorización de agua residual usando microalgas como vector energético, generando biocombustibles y biofertilizantes mediante procesos optimizados a escala piloto.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Biomasa</span>
+          <span class="proj-tag">Microalgas</span>
+          <span class="proj-tag">Procesos</span>
+          <span class="proj-tag">Sostenibilidad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ──────────────────────────────────────────── -->
+<section id="skills">
+  <p class="section-label reveal" data-en="What I bring" data-es="Lo que aporto">Lo que aporto</p>
+  <h2 class="section-title reveal" data-en="Skills" data-es="Habilidades">Habilidades</h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h4 data-en="Operations & Quality" data-es="Operaciones y Calidad">Operaciones y Calidad</h4>
+      <div class="skill-tags">
+        <span class="tag tag-pop">ISO 9001:2015</span>
+        <span class="tag tag-pop">Auditoría Interna</span>
+        <span class="tag tag-pop">Logística</span>
+        <span class="tag tag-pop">Mejora de Procesos</span>
+        <span class="tag tag-pop">Control de Calidad</span>
+        <span class="tag tag-pop">Validación de Métodos</span>
+        <span class="tag tag-pop">Metrología</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4 data-en="Analysis & Data" data-es="Análisis y Datos">Análisis y Datos</h4>
+      <div class="skill-tags">
+        <span class="tag tag-pop">Excel</span>
+        <span class="tag tag-pop">Python</span>
+        <span class="tag tag-pop">Gestión de datos experimentales</span>
+        <span class="tag tag-pop">PowerPoint</span>
+        <span class="tag tag-pop">Canva</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4 data-en="Languages" data-es="Idiomas">Idiomas</h4>
+      <div class="skill-tags">
+        <span class="tag tag-pop">Español — Nativo</span>
+        <span class="tag tag-pop">Inglés — C1 (DET 145/160)</span>
+        <span class="tag tag-pop">Francés — B2</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4 data-en="Laboratory (Industry-relevant)" data-es="Laboratorio (relevante para industria)">Laboratorio — relevante para industria</h4>
+      <div class="skill-tags">
+        <span class="tag tag-pop">Formulación Cosmética</span>
+        <span class="tag tag-pop">Control fisicoquímico</span>
+        <span class="tag tag-pop">HPLC</span>
+        <span class="tag tag-pop">CG-MS</span>
+        <span class="tag tag-pop">FTIR</span>
+        <span class="tag tag-pop">Extracción SPE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ──────────────────────────────────────── -->
+<section id="education" style="background: var(--bg-subtle); max-width: 100%; padding: 5rem max(calc((100% - 1080px)/2 + 2rem), 2rem);">
+  <div style="max-width: 1080px; margin: 0 auto;">
+    <p class="section-label reveal" data-en="Formation" data-es="Formación">Formación</p>
+    <h2 class="section-title reveal" data-en="Education &amp; Certifications" data-es="Educación y Certificaciones">Educación y Certificaciones</h2>
+
+    <!-- Featured: UNAM degree -->
+    <div class="edu-featured reveal">
+      <div class="edu-featured-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <div class="edu-featured-content">
+        <div class="edu-featured-date">2020 — 2025</div>
+        <h3 data-en="Bachelor of Chemistry" data-es="Licenciatura en Química">Licenciatura en Química</h3>
+        <div class="edu-featured-org" data-en="Faculty of Chemistry, UNAM" data-es="Facultad de Química, UNAM">Facultad de Química, UNAM</div>
+        <p class="edu-featured-desc" data-en="Comprehensive training in organic and inorganic chemistry, physical chemistry, biochemistry, analytical chemistry and unit operations. Focus on industrial processes, quality control and analytical method validation." data-es="Formación integral en química orgánica e inorgánica, fisicoquímica, bioquímica, química analítica y operaciones unitarias. Orientación en procesos industriales, control de calidad y validación de métodos analíticos.">Formación integral en química orgánica e inorgánica, fisicoquímica, bioquímica, química analítica y operaciones unitarias. Orientación en procesos industriales, control de calidad y validación de métodos analíticos.</p>
+        <span class="edu-featured-badge" data-en="Graduate · Degree in progress" data-es="Egresado · Titulación en proceso">Egresado · Titulación en proceso</span>
+      </div>
+    </div>
+
+    <!-- Professional certifications -->
+    <p class="edu-sublabel reveal" data-en="Professional certifications" data-es="Certificaciones profesionales">Certificaciones profesionales</p>
+    <div class="cert-highlight-grid">
+      <div class="cert-card cert-card-iso reveal">
+        <div class="cert-card-date">Septiembre 2025</div>
+        <h3 data-en="Internal Auditor ISO 9001:2015" data-es="Auditor Interno ISO 9001:2015">Auditor Interno ISO 9001:2015</h3>
+        <div class="cert-org" data-en="Certification · 15 h" data-es="Certificación · 15 h">Certificación · 15 h</div>
+        <div class="cert-desc" data-en="Quality management systems, internal audit processes and continuous improvement (PDCA methodology)." data-es="Sistemas de gestión de calidad, procesos de auditoría interna y mejora continua (metodología PDCA).">Sistemas de gestión de calidad, procesos de auditoría interna y mejora continua (metodología PDCA).</div>
+        <span class="cert-pill cert-pill-iso">ISO 9001:2015</span>
+      </div>
+      <div class="cert-card cert-card-ops reveal">
+        <div class="cert-card-date" data-en="In progress — 2026" data-es="En curso — 2026">En curso — 2026</div>
+        <h3 data-en="Logistics and Operations" data-es="Logística y Operaciones">Logística y Operaciones</h3>
+        <div class="cert-org" data-en="Minería, Faculty of Engineering, UNAM" data-es="Minería, Fac. de Ingeniería, UNAM">Minería, Fac. de Ingeniería, UNAM</div>
+        <div class="cert-desc" data-en="Warehouse management, demand management, procurement and operations. Modules 1–3 completed." data-es="Administración de almacenes, gestión de la demanda, compras y operaciones. Módulos 1–3 completados.">Administración de almacenes, gestión de la demanda, compras y operaciones. Módulos 1–3 completados.</div>
+        <span class="cert-pill cert-pill-ops" data-en="Modules 1–3 completed" data-es="Módulos 1–3 completados">Módulos 1–3 completados</span>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <p class="edu-sublabel reveal" data-en="Languages" data-es="Idiomas">Idiomas</p>
+    <div class="lang-grid">
+      <div class="lang-card reveal">
+        <div class="lang-name" data-en="Spanish" data-es="Español">Español</div>
+        <div class="lang-level" data-en="Native" data-es="Nativo">Nativo</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-name" data-en="English" data-es="Inglés">Inglés</div>
+        <div class="lang-level">C1 Advanced</div>
+        <div class="lang-evidence">Duolingo English Test · 145/160 pts · Mayo 2025</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-name" data-en="French" data-es="Francés">Francés</div>
+        <div class="lang-level">B2</div>
+      </div>
+    </div>
+
+    <!-- Complementary courses -->
+    <p class="edu-sublabel reveal" data-en="Complementary training" data-es="Formación complementaria">Formación complementaria</p>
+    <div class="comp-courses reveal">
+      <div class="comp-course">
+        <div class="comp-course-title">Chemical Biology</div>
+        <div class="comp-course-meta" data-en="Coursera · University of Geneva · 2021" data-es="Coursera · Universidad de Ginebra · 2021">Coursera · Universidad de Ginebra · 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ───────────────────────────────────── -->
+<section id="achievements">
+  <p class="section-label reveal" data-en="Distinctions" data-es="Distinciones">Distinciones</p>
+  <h2 class="section-title reveal" data-en="Achievements" data-es="Logros">Logros</h2>
+  <div class="achievements-list">
+    <div class="achievement reveal">
+      <div class="ach-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="ach-content">
+        <div class="ach-title" data-en="Thermodynamics Olympiad" data-es="Olimpiadas de Termodinámica">Olimpiadas de Termodinámica</div>
+        <div class="ach-meta">UNAM, 2021</div>
+      </div>
+    </div>
+    <div class="achievement reveal">
+      <div class="ach-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="ach-content">
+        <div class="ach-title">Eduexplora at Yale University</div>
+        <div class="ach-meta" data-en="STEM program, 2019" data-es="Programa de Ciencias y Tecnología (STEM), 2019">Programa de Ciencias y Tecnología (STEM), 2019</div>
+      </div>
+    </div>
+    <div class="achievement reveal">
+      <div class="ach-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="ach-content">
+        <div class="ach-title" data-en="Conference Officer, Human Rights Council" data-es="Conference Officer, Consejo de Derechos Humanos">Conference Officer, Human Rights Council (HRC)</div>
+        <div class="ach-meta">Taemun MUN, 2017</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-name">Pablo Ignacio Ortiz Izquierdo</div>
+    <div class="footer-tagline" data-en="Chemist · Operations &amp; Business · Mexico City" data-es="Químico · Operaciones &amp; Negocio · Ciudad de México">Químico · Operaciones &amp; Negocio · Ciudad de México</div>
+    <div class="footer-links">
+      <a href="mailto:i.ortizqui@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        i.ortizqui@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/pablo-ignacio-ortiz-izquierdo-45a05b2a8" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="footer-copy">© 2026 Pablo Ignacio Ortiz Izquierdo</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── THEME ──────────────────────────────────────────── */
+  var html = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var saved = localStorage.getItem('pio-theme');
+  if (saved) html.dataset.theme = saved;
+  themeBtn.textContent = html.dataset.theme === 'dark' ? '☀' : '☽';
+  themeBtn.addEventListener('click', function () {
+    var next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    html.dataset.theme = next;
+    localStorage.setItem('pio-theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀' : '☽';
+  });
+
+  /* ── LANGUAGE ───────────────────────────────────────── */
+  var lang = localStorage.getItem('pio-lang') || 'es';
+  var langBtn = document.getElementById('lang-toggle');
+
+  function applyLang(l) {
+    lang = l;
+    langBtn.textContent = l === 'es' ? 'EN' : 'ES';
+    html.lang = l;
+    document.querySelectorAll('[data-' + l + ']').forEach(function (el) {
+      var val = el.getAttribute('data-' + l);
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = val;
+      } else {
+        el.innerHTML = val;
+      }
+    });
+    localStorage.setItem('pio-lang', l);
+  }
+
+  langBtn.addEventListener('click', function () {
+    applyLang(lang === 'es' ? 'en' : 'es');
+  });
+  applyLang(lang);
+
+  /* ── PROGRESS BAR ───────────────────────────────────── */
+  var bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', function () {
+    var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+
+  /* ── MOBILE NAV ─────────────────────────────────────── */
+  var hamburger = document.getElementById('hamburger');
+  var drawer = document.getElementById('nav-drawer');
+  var overlay = document.getElementById('nav-overlay');
+
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    drawer.classList.remove('open');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', function () {
+    var open = !hamburger.classList.contains('open');
+    hamburger.classList.toggle('open', open);
+    drawer.classList.toggle('open', open);
+    overlay.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  overlay.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeDrawer);
+  });
+
+  /* ── ACTIVE NAV ─────────────────────────────────────── */
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('scroll', function () {
+    var scrollY = window.scrollY + 80;
+    sections.forEach(function (s) {
+      if (scrollY >= s.offsetTop && scrollY < s.offsetTop + s.offsetHeight) {
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + s.id);
+        });
+      }
+    });
+  }, { passive: true });
+
+  /* ── REVEAL ON SCROLL ───────────────────────────────── */
+  var reveals = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(function (el) { revealObs.observe(el); });
+
+  /* ── SKILL TAG POP-IN ───────────────────────────────── */
+  var tagObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        var tags = e.target.querySelectorAll('.tag-pop');
+        tags.forEach(function (tag, i) {
+          setTimeout(function () {
+            tag.classList.add('popped');
+          }, i * 55);
+        });
+        tagObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('.skill-group').forEach(function (g) {
+    tagObs.observe(g);
+  });
+
+  /* ── HERO STAGGER ───────────────────────────────────── */
+  var heroEls = [
+    '.hero-greeting',
+    '.hero-name',
+    '.hero-subtitle',
+    '.hero-location',
+    '.hero-desc',
+    '.hero-actions'
+  ];
+  heroEls.forEach(function (sel, i) {
+    var el = document.querySelector(sel);
+    if (!el) return;
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    setTimeout(function () {
+      el.style.transition = 'opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }, 120 + i * 110);
+  });
+
+})();
+</script>
+</body>
+</html>
